@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel Treino 12 Semanas — Junio</title>
+  <meta name="description" content="Painel de acompanhamento do plano de treino em casa de 12 semanas: registro de treinos, peso da mochila e testes das semanas 4, 8 e 12." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topo">
+    <div>
+      <span class="tag">TREINO EM CASA — MODO ANIME</span>
+      <h1>Painel Treino 12 Semanas</h1>
+      <p>Segunda a sexta no modo evolução. Registra o treino, anota o peso da mochila e testa o resultado a cada 4 semanas.</p>
+    </div>
+    <div class="resumo" id="resumo">
+      <div><strong id="stat-sessoes">0</strong><span>treinos</span></div>
+      <div><strong id="stat-rodadas">0</strong><span>rodadas</span></div>
+      <div><strong id="stat-semanas">0/12</strong><span>semanas com treino</span></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- GRADE DE 12 SEMANAS -->
+    <section class="card">
+      <h2>Grade de 12 semanas</h2>
+      <p class="muted">Bloco 1 (semanas 1–4): volume · Bloco 2 (semanas 5–8): carga · Bloco 3 (semanas 9–12): intensidade + semana de teste.</p>
+      <div class="grade" id="grade"></div>
+      <p class="muted">Segunda: Toji · Quarta: Vegeta / Baki · Sexta: Saitama · Sábado (opcional): Garou</p>
+    </section>
+
+    <!-- REGISTRAR TREINO -->
+    <section class="card">
+      <h2>Registrar treino</h2>
+      <form id="form-treino">
+        <label>Data
+          <input type="date" id="data" required />
+        </label>
+        <label>Semana
+          <select id="semana">
+            <option value="1">Semana 1</option><option value="2">Semana 2</option>
+            <option value="3">Semana 3</option><option value="4">Semana 4 — teste</option>
+            <option value="5">Semana 5</option><option value="6">Semana 6</option>
+            <option value="7">Semana 7</option><option value="8">Semana 8 — teste</option>
+            <option value="9">Semana 9</option><option value="10">Semana 10</option>
+            <option value="11">Semana 11</option><option value="12">Semana 12 — teste</option>
+          </select>
+        </label>
+        <label>Treino
+          <select id="treino">
+            <option value="Toji">Segunda — Toji (costas + barra)</option>
+            <option value="Vegeta">Quarta — Vegeta / Baki (peito, explosão e core)</option>
+            <option value="Saitama">Sexta — Saitama</option>
+            <option value="Garou">Sábado — Garou (extra leve)</option>
+          </select>
+        </label>
+        <label>Rodadas fechadas
+          <input type="number" id="rodadas" min="1" max="10" value="4" required />
+        </label>
+        <label>Peso da mochila (kg)
+          <input type="number" id="peso" min="0" step="0.5" placeholder="ex: 8" />
+        </label>
+        <label>Observação
+          <input type="text" id="obs" placeholder="ex: consegui a barra completa" />
+        </label>
+        <button type="submit">Salvar treino</button>
+      </form>
+
+      <h3>Treinos registrados</h3>
+      <ul class="lista" id="lista-treinos"></ul>
+    </section>
+
+    <!-- TESTES -->
+    <section class="card">
+      <h2>Testes de resultado — semanas 4, 8 e 12</h2>
+      <p class="muted">Faça o teste no fim da semana: flexões no máximo, barra no máximo e medidas. Dor não é resultado — número é.</p>
+      <form id="form-teste">
+        <label>Semana do teste
+          <select id="teste-semana">
+            <option value="4">Semana 4</option>
+            <option value="8">Semana 8</option>
+            <option value="12">Semana 12</option>
+          </select>
+        </label>
+        <label>Flexões (máx. sem parar)
+          <input type="number" id="teste-flexoes" min="0" required />
+        </label>
+        <label>Barra (máx. repetições)
+          <input type="number" id="teste-barra" min="0" required />
+        </label>
+        <label>Peso corporal (kg)
+          <input type="number" id="teste-peso" min="0" step="0.1" placeholder="opcional" />
+        </label>
+        <label>Cintura (cm)
+          <input type="number" id="teste-cintura" min="0" step="0.5" placeholder="opcional" />
+        </label>
+        <button type="submit">Salvar teste</button>
+      </form>
+
+      <h3>Evolução dos testes</h3>
+      <canvas id="grafico" width="640" height="260"></canvas>
+      <ul class="lista" id="lista-testes"></ul>
+    </section>
+
+    <!-- REFERÊNCIA DO PLANO -->
+    <section class="card">
+      <h2>Referência do plano</h2>
+      <table>
+        <thead><tr><th>Dia</th><th>Treino</th><th>Rodadas</th><th>Foco</th></tr></thead>
+        <tbody>
+          <tr><td>Segunda</td><td>Toji</td><td>4</td><td>Costas e barra — suspensão, barra, remada com mochila, rosca com mochila, Superman, prancha</td></tr>
+          <tr><td>Quarta</td><td>Vegeta / Baki</td><td>4</td><td>Peito, explosão e core — flexão, flexão fechada, flexão pike, agachamento com mochila, agachamento búlgaro, abdominal, prancha lateral</td></tr>
+          <tr><td>Sexta</td><td>Saitama</td><td>6</td><td>Desafio 100 adaptado — flexão, agachamento e abdominal, com mochila e suspensão</td></tr>
+          <tr><td>Sábado</td><td>Garou (opcional)</td><td>3</td><td>Extra leve — circuito em casa, sem equipamento novo</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">Antes do treino: aquecimento uma vez (polichinelo 30s + giro de ombro 10/10). Descanso de 60–90s entre as rodadas. Anote o peso da mochila em todo treino com carga — é ele que mostra a evolução.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Painel do plano Treino em Casa — 12 semanas · Os dados ficam salvos no seu navegador (localStorage), nada sai daqui.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
