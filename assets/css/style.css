@@ -841,6 +841,10 @@ body{
     grid-template-columns: repeat(2,1fr);
   }
 
+  .services-grid{
+    grid-template-columns: repeat(2,1fr);
+  }
+
 }
 
 @media(max-width: 768px){
@@ -892,6 +896,14 @@ body{
     padding: 4rem 7%;
   }
 
+  .services{
+    padding: 4rem 7%;
+  }
+
+  .services-grid{
+    grid-template-columns: 1fr;
+  }
+
   .projects-top{
     flex-direction: column;
 
@@ -912,4 +924,136 @@ body{
     padding: 4rem 7%;
   }
 
+}
+/* PROJECT VISUAL (sem foto de banco de imagem) */
+
+.project-visual{
+  height: 260px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 3.5rem;
+
+  color: var(--accent);
+
+  background:
+    linear-gradient(135deg, rgba(214,178,138,0.16), rgba(255,255,255,0.02));
+}
+
+.project-visual i{
+  transition: 0.5s;
+}
+
+.project-card:hover .project-visual i{
+  transform: scale(1.12);
+}
+
+/* PROJECT LINKS */
+
+.project-links{
+  display: flex;
+
+  gap: 0.8rem;
+
+  flex-wrap: wrap;
+
+  margin-top: 1.5rem;
+}
+
+.project-link{
+  text-decoration: none;
+
+  color: white;
+
+  border: 1px solid rgba(255,255,255,0.08);
+
+  padding: 0.8rem 1.4rem;
+
+  border-radius: 12px;
+
+  font-size: 0.95rem;
+
+  transition: 0.3s;
+}
+
+.project-link.primary{
+  background: var(--accent);
+
+  color: black;
+
+  font-weight: 600;
+
+  border-color: transparent;
+}
+
+.project-link:hover{
+  transform: translateY(-4px);
+
+  border-color: var(--accent);
+}
+
+/* SERVICES */
+
+.services{
+  padding: 8rem 7%;
+}
+
+.services h2{
+  font-size: 3rem;
+
+  margin-top: 1rem;
+  margin-bottom: 4rem;
+}
+
+.services-grid{
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+
+  gap: 2rem;
+
+  margin-bottom: 3rem;
+}
+
+.service-card{
+  background: rgba(255,255,255,0.02);
+
+  border: 1px solid rgba(255,255,255,0.05);
+
+  border-radius: 25px;
+
+  padding: 2rem;
+
+  transition: 0.4s;
+}
+
+.service-card:hover{
+  transform: translateY(-10px);
+
+  border-color: rgba(214,178,138,0.3);
+}
+
+.service-card h3{
+  margin-bottom: 1rem;
+}
+
+.service-card p{
+  color: var(--gray);
+
+  line-height: 1.7;
+}
+
+.service-card .icon{
+  margin-bottom: 1.5rem;
+}
+
+/* SKILL NOTE (sem nível percentual inventado) */
+
+.skill-note{
+  color: var(--gray);
+
+  line-height: 1.7;
+
+  font-size: 0.95rem;
 }
