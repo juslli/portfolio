@@ -15,13 +15,13 @@ const SURPRISES = [
   {text:'Ficar 5 min sem feed / sem rolar tela', xp:15, stat:'foc', secs:300},
 ];
 const DAILY = {
-  0:[['Descanso ativo: alongar 10 min',15,'res'],['Dormir até 00:30, sem feed na cama',20,'dis'],['Planejar a semana (treinos + trabalho)',15,'foc']],
-  1:[['Treino Toji — 4 rodadas',40,'for'],['Acordar às 7h',15,'dis'],['Oração de Sansão antes do treino',10,'foc'],['Dormir até 00:30, sem feed na cama',20,'dis']],
-  2:[['Acordar às 7h',15,'dis'],['Trabalho 12:00–20:40 com presença',25,'foc'],['Dormir até 00:30, sem feed na cama',20,'dis']],
-  3:[['Treino Vegeta/Baki — 4 rodadas',40,'for'],['Acordar às 7h',15,'dis'],['Oração de Sansão antes do treino',10,'foc'],['Dormir até 00:30, sem feed na cama',20,'dis']],
-  4:[['Acordar às 7h',15,'dis'],['Trabalho 12:00–20:40 com presença',25,'foc'],['Dormir até 00:30, sem feed na cama',20,'dis']],
-  5:[['Treino Saitama — 6 rodadas',40,'for'],['Acordar às 7h',15,'dis'],['Oração de Sansão antes do treino',10,'foc'],['Dormir até 00:30, sem feed na cama',20,'dis']],
-  6:[['Treino Garou (extra leve, opcional)',25,'res'],['Acordar às 7h',15,'dis'],['Dormir até 00:30, sem feed na cama',20,'dis']],
+  0:[['Descanso ativo: alongar 10 min',15,'res'],['Dormir às 00:30, sem feed na cama',20,'dis'],['Planejar a semana (treinos + trabalho)',15,'foc']],
+  1:[['Treino Toji — 4 rodadas',40,'for'],['Acordar às 7h',15,'dis'],['Oração de Sansão antes do treino',10,'foc'],['Dormir às 00:30, sem feed na cama',20,'dis']],
+  2:[['Acordar às 7h',15,'dis'],['Trabalho 12:00–20:40 com presença',25,'foc'],['Dormir às 00:30, sem feed na cama',20,'dis']],
+  3:[['Treino Vegeta/Baki — 4 rodadas',40,'for'],['Acordar às 7h',15,'dis'],['Oração de Sansão antes do treino',10,'foc'],['Dormir às 00:30, sem feed na cama',20,'dis']],
+  4:[['Acordar às 7h',15,'dis'],['Trabalho 12:00–20:40 com presença',25,'foc'],['Dormir às 00:30, sem feed na cama',20,'dis']],
+  5:[['Treino Saitama — 6 rodadas',40,'for'],['Acordar às 7h',15,'dis'],['Oração de Sansão antes do treino',10,'foc'],['Dormir às 00:30, sem feed na cama',20,'dis']],
+  6:[['Treino Garou (extra leve, opcional)',25,'res'],['Acordar às 7h',15,'dis'],['Dormir às 00:30, sem feed na cama',20,'dis']],
 };
 const DAY_NAMES = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
 
