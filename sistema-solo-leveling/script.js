@@ -113,6 +113,40 @@ $('btn-complete-day').addEventListener('click', ()=>{
 });
 
 let surpriseTimer = null;
+
+// --- Notificações do navegador (missão surpresa) ---
+// Funciona enquanto o site estiver aberto em alguma aba: o Sistema avisa
+// mesmo que o Junio esteja em outra aba. Sem servidor de push, não dá para
+// avisar com o site totalmente fechado.
+function notifyStatusText(){
+  if(!('Notification' in window)) return 'Este navegador não suporta notificações.';
+  if(Notification.permission === 'granted') return 'Notificações ativas — o Sistema avisa mesmo em outra aba (com o site aberto).';
+  if(Notification.permission === 'denied') return 'Notificações bloqueadas. Para ativar: Chrome no celular → ⋮ → Configurações do site → Notificações → Permitir.';
+  return 'Notificações desligadas — toque em "Ativar notificações" para o Sistema te avisar.';
+}
+function updateNotifyUI(){
+  const el = $('notify-status'); if(!el) return;
+  el.textContent = notifyStatusText();
+  const btn = $('btn-notify'); if(btn) btn.textContent = Notification.permission === 'granted' ? '🔔 Notificações ativas' : '🔔 Ativar notificações';
+}
+function sendSystemNotification(title, body){
+  if(!('Notification' in window) || Notification.permission !== 'granted') return false;
+  try { new Notification(title, {body: body, tag: 'sl-surpresa'}); return true; } catch(e){ return false; }
+}
+function spawnSurprise(){
+  const s = SURPRISES[Math.floor(Math.random()*SURPRISES.length)];
+  state.surprise = {...s, deadline: Date.now() + s.secs*1000};
+  save(); render();
+  sendSystemNotification('⚠ SISTEMA — Missão extra', s.text + ' (+' + s.xp + ' XP)');
+}
+function scheduleAutoSurprise(){
+  // A cada 45–90 min, chance de o Sistema chamar sozinho (só com a página aberta).
+  const delay = (45 + Math.random()*45) * 60 * 1000;
+  setTimeout(()=>{
+    if(!state.surprise && Math.random() < 0.6) spawnSurprise();
+    scheduleAutoSurprise();
+  }, delay);
+}
 function renderSurprise(){
   const box = $('surprise-box');
   if(!state.surprise){ box.className='surprise-box empty'; box.innerHTML='<p class="surprise-none">Nenhuma missão surpresa ativa no momento.<br/>O Sistema está observando…</p>'; $('btn-cancel-surprise').hidden = true; return; }
@@ -137,11 +171,7 @@ function tickSurprise(){
   };
   update(); surpriseTimer = setInterval(update, 1000);
 }
-$('btn-surprise').addEventListener('click', ()=>{
-  const s = SURPRISES[Math.floor(Math.random()*SURPRISES.length)];
-  state.surprise = {...s, deadline: Date.now() + s.secs*1000};
-  save(); render();
-});
+$('btn-surprise').addEventListener('click', ()=>{ spawnSurprise(); });
 $('btn-cancel-surprise').addEventListener('click', ()=>{
   state.surprise = null; state.xp = Math.max(0, state.xp - 10);
   clearInterval(surpriseTimer); save(); render();
@@ -176,4 +206,19 @@ $('btn-reset').addEventListener('click', ()=>{
     localStorage.removeItem(KEY); state = load(); save(); render();
   }
 });
+
+// --- Ligar o botão de notificações ---
+const btnNotify = $('btn-notify');
+if(btnNotify){
+  btnNotify.addEventListener('click', async ()=>{
+    if(!('Notification' in window)){ alert('Este navegador não suporta notificações.'); return; }
+    if(Notification.permission === 'granted'){ updateNotifyUI(); return; }
+    let p;
+    try { p = await Notification.requestPermission(); } catch(e){ p = Notification.permission; }
+    if(p === 'granted') sendSystemNotification('◈ SISTEMA ◈', 'Notificações ativas. O Sistema vai te avisar quando surgir uma missão extra.');
+    updateNotifyUI();
+  });
+}
+updateNotifyUI();
+scheduleAutoSurprise();
 render();
