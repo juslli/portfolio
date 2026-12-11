@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sistema — Solo Leveling | Junio</title>
+<meta name="description" content="Sistema estilo Solo Leveling do Junio: missões diárias, missões surpresa, XP, nível, rank e testes de 4, 8 e 12 semanas." />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div>
+      <span class="sys-tag">◈ SISTEMA ◈</span>
+      <h1>SOLO LEVELING <span class="player">— JUNIO</span></h1>
+      <p class="subtitle">Levante-se. Complete a missão. Suba de nível.</p>
+    </div>
+    <button id="btn-reset" class="btn ghost" title="Zerar todo o progresso">Recomeçar</button>
+  </div>
+</header>
+
+<main>
+  <!-- JOGADOR -->
+  <section class="panel player-panel">
+    <div class="player-head">
+      <div class="avatar">J</div>
+      <div>
+        <h2>Junio Dias Gianelli</h2>
+        <p class="muted">Caçador • Rank <strong id="rank">E</strong> • Título: <span id="title">O Mais Fraco</span></p>
+      </div>
+      <div class="level-box">
+        <span class="level-label">NÍVEL</span>
+        <span class="level-num" id="level">1</span>
+      </div>
+    </div>
+    <div class="xp-row">
+      <span>XP</span>
+      <div class="xp-bar"><div class="xp-fill" id="xp-fill"></div></div>
+      <span id="xp-text">0 / 100</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><span>FORÇA</span><strong id="stat-for">5</strong><div class="stat-bar"><div id="bar-for"></div></div></div>
+      <div class="stat"><span>RESISTÊNCIA</span><strong id="stat-res">5</strong><div class="stat-bar"><div id="bar-res"></div></div></div>
+      <div class="stat"><span>DISCIPLINA</span><strong id="stat-dis">5</strong><div class="stat-bar"><div id="bar-dis"></div></div></div>
+      <div class="stat"><span>FOCO</span><strong id="stat-foc">5</strong><div class="stat-bar"><div id="bar-foc"></div></div></div>
+    </div>
+    <p class="streak">🔥 Sequência: <strong id="streak">0</strong> dias com missão completa &nbsp;•&nbsp; Missões concluídas: <strong id="total-done">0</strong></p>
+  </section>
+
+  <!-- MISSÃO DIÁRIA -->
+  <section class="panel">
+    <h2>⚔ MISSÃO DIÁRIA <span class="date" id="today-date"></span></h2>
+    <p class="muted" id="day-label">Hoje é dia de treino.</p>
+    <ul class="quest-list" id="daily-list"></ul>
+    <div class="quest-progress"><span id="daily-progress-text">0/0 concluídas</span><div class="xp-bar small"><div class="xp-fill" id="daily-fill"></div></div></div>
+    <button id="btn-complete-day" class="btn primary" disabled>Completar missão diária (+100 XP)</button>
+  </section>
+
+  <!-- MISSÃO SURPRESA -->
+  <section class="panel surprise">
+    <h2>❗ MISSÃO SECUNDÁRIA — SURPRESA</h2>
+    <p class="muted">O Sistema pode chamar a qualquer hora. No serviço, no busão, em casa. Quando aparecer, é agora.</p>
+    <div id="surprise-box" class="surprise-box empty">
+      <p class="surprise-none">Nenhuma missão surpresa ativa no momento.<br/>O Sistema está observando…</p>
+    </div>
+    <div class="row">
+      <button id="btn-surprise" class="btn danger">Invocar missão surpresa</button>
+      <button id="btn-cancel-surprise" class="btn ghost" hidden>Ignorar (−10 XP)</button>
+    </div>
+  </section>
+
+  <!-- TESTES -->
+  <section class="panel">
+    <h2>📊 TESTES DE EVOLUÇÃO — SEMANAS 4, 8 E 12</h2>
+    <p class="muted">Registra barra completa, flexões, tempo pendurado e prancha. O gráfico compara com o teste anterior.</p>
+    <form id="test-form" class="test-form">
+      <label>Semana
+        <select id="test-week">
+          <option value="4">Semana 4</option>
+          <option value="8">Semana 8</option>
+          <option value="12">Semana 12</option>
+        </select>
+      </label>
+      <label>Barra completa <input type="number" id="test-pull" min="0" placeholder="0" /></label>
+      <label>Flexões (máx) <input type="number" id="test-push" min="0" placeholder="0" /></label>
+      <label>Pendurado (seg) <input type="number" id="test-hang" min="0" placeholder="0" /></label>
+      <label>Prancha (seg) <input type="number" id="test-plank" min="0" placeholder="0" /></label>
+      <button type="submit" class="btn primary">Salvar teste (+50 XP)</button>
+    </form>
+    <canvas id="chart" width="640" height="240"></canvas>
+    <ul class="test-list" id="test-list"></ul>
+  </section>
+
+  <!-- PLANO -->
+  <section class="panel">
+    <h2>🗓 O PLANO — 12 SEMANAS</h2>
+    <table class="plan-table">
+      <tr><th>Dia</th><th>Treino</th><th>Meta</th></tr>
+      <tr><td>Segunda</td><td>Toji — costas e barra</td><td>4 rodadas</td></tr>
+      <tr><td>Quarta</td><td>Vegeta / Baki — peito e explosão</td><td>4 rodadas</td></tr>
+      <tr><td>Sexta</td><td>Saitama — 8 flexões + 10 agach. com mochila + 8 abdominais + 20s pendurado</td><td>6 rodadas + prancha 60s</td></tr>
+      <tr><td>Sábado</td><td>Garou — extra leve (opcional)</td><td>20 min</td></tr>
+    </table>
+    <p class="muted">Blocos: semanas 1–4 volume • 5–8 carga • 9–12 intensidade + teste. A cada 2 sextas sem faltar, +1 rep por exercício.</p>
+    <blockquote class="prayer">“Oração — Força de Sansão” (Juízes 14:6): antes do treino e antes de dormir.</blockquote>
+  </section>
+</main>
+
+<!-- JANELA DO SISTEMA — SHIZUKU -->
+<div id="shizuku-modal" class="modal" hidden>
+  <div class="modal-card system-window">
+    <p class="sys-tag">◈ SISTEMA ◈</p>
+    <div class="shizuku">
+      <div class="shizuku-avatar">🕷</div>
+      <div>
+        <h3>Shizuku Murasaki</h3>
+        <p class="muted">Trupe Fantasma Nº 8 • Blinky limpou o caminho.</p>
+      </div>
+    </div>
+    <p class="congrats">“Parabéns, fechou?”</p>
+    <p id="modal-reward" class="reward">+100 XP</p>
+    <button id="btn-close-modal" class="btn primary">Continuar</button>
+  </div>
+</div>
+
+<footer>
+  <p>Sistema do Junio — inspirado em Solo Leveling. Os dados ficam salvos neste navegador (localStorage).</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
